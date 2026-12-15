@@ -8,14 +8,12 @@ jobs:
       runs-on: windows-latest
       steps:
           - name: first step 
-           run: echo "this is first step for 1 job"
-          - name: second step
-           run: echo "this is second step for 1 job"
+            run: echo "this is first step for 1 job"
+         
 
-    my-second-job:
+   my-second-job:
        runs-on: ubuntu-latest
        steps:
           - name: first step 
-           run: echo "this is first step for 2 job"
-          - name: second step
-           run: echo "this is second step for 3 job"
+            run: echo "this is first step for 2 job"
+          
