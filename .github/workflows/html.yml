@@ -1,0 +1,27 @@
+name:html validate and check
+on:
+    push:
+    workflow_dispatch:
+
+jobs:
+    html-checker:
+
+      runs-on: ubuntu-latest
+
+      steps:
+      
+        - name: checkout
+          uses: actions/checkout@v4
+
+        - name: setup
+          uses: actions/setup-node@v4
+          with: 
+              node-version: 20
+
+        - name: validate html
+          run: |
+              if test -f script.js; then
+                echo "File exists"
+              else
+                echo "File does not exist"
+              fi
