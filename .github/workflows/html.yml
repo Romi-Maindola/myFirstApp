@@ -1,4 +1,4 @@
-name:html validate and check
+name: html validate and check
 on:
     push:
     workflow_dispatch:
