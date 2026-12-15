@@ -1,0 +1,11 @@
+name: firstWorkflow
+on: workflow_dispatch
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        run: echo "hello this is my first workflow"
+      - name: checkout2
+        run: echo "bye this is my first workflow"
+       
