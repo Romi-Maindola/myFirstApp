@@ -27,7 +27,7 @@ jobs:
               fi
 
               
-          - name: validate html
+        - name: validate html
           run: |
               if test -f index.html; then
                 echo "File exists"
