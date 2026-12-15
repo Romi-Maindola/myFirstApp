@@ -1,21 +1,21 @@
-name :my second workflow 
+name: my second workflow 
 on:
    push:
    workflow_dispatch:
 
    jobs:
     my-first-job:
-     runs-on:windows-latest
+     runs-on: windows-latest
      steps:
-      -name: first step 
-       run:echo "this is first step for 1 job"
-      -name: second step
-       run: echo "this is second step for 1 job"
+       - name: first step 
+        run: echo "this is first step for 1 job"
+       - name: second step
+        run: echo "this is second step for 1 job"
 
     my-second-job:
-     runs-on:ubuntu-latest
+     runs-on: ubuntu-latest
      steps:
-      -name: first step 
-       run:echo "this is first step for 2 job"
-      -name: second step
-       run: echo "this is second step for 3 job"
+       - name: first step 
+        run: echo "this is first step for 2 job"
+       - name: second step
+        run: echo "this is second step for 3 job"
