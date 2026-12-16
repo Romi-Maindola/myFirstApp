@@ -1,36 +1,81 @@
-name: html validate and check
-on:
-    push:
-    workflow_dispatch:
+# name: html validate and check
+# on:
+#     push:
+#     workflow_dispatch:
 
-jobs:
-    html-checker:
+# jobs:
+#     html-checker:
 
-      runs-on: ubuntu-latest
+#       runs-on: ubuntu-latest
 
-      steps:
+#       steps:
 
-        - name: checkout
-          uses: actions/checkout@v4
+#         - name: checkout
+#           uses: actions/checkout@v4
 
-        - name: setup
-          uses: actions/setup-node@v4
-          with: 
-              node-version: 20
+#         - name: setup
+#           uses: actions/setup-node@v4
+#           with: 
+#               node-version: 20
 
-        - name: validate jss
-          run: |
-              if test -f script.js; then
-                echo "File exists"
-              else
-                echo "File does not exist"
-              fi
+#         - name: validate jss
+#           run: |
+#               if test -f script.js; then
+#                 echo "File exists"
+#               else
+#                 echo "File does not exist"
+#               fi
 
               
-        - name: validate html
-          run: |
-              if test -f index.html; then
-                echo "File exists"
-              else
-                echo "File does not exist"
-              fi
+#         - name: validate html
+#           run: |
+#               if test -f index.html; then
+#                 echo "File exists"
+#               else
+#                 echo "File does not exist"
+#               fi
+
+name: validation for html and style
+
+on: 
+  push:
+  workflow_dispatch:
+
+jobs: 
+    checkFileValidation:
+        runs-on: ubuntu-latest
+        steps: 
+            - name: checkout
+              uses: actions/checkout@v4
+
+            - name: dependency congiguration
+              uses: actions/setup-node@v4
+              with: 
+                node-version: 22
+            
+            - name: test index file
+              run: |
+                  if test -f index.html ; then 
+                  echo " file exist "
+                  else
+                  echo "file not exist "
+                  exit 1
+                  fi
+            - name: test style file
+              run: |
+                  if test -f style.js ; then 
+                  echo " file exist "
+                  else
+                  echo "file not exist "
+                  exit 1
+                  fi
+
+            
+
+            - name: run html and js 
+              run: node style.js 
+
+
+  
+      
+
