@@ -73,7 +73,7 @@ jobs:
             
 
             - name: run html and js 
-              run: node style.js 
+              run: node script/style.js 
 
 
   
