@@ -55,7 +55,7 @@ jobs:
             
             - name: test index file
               run: |
-                  if test -f ../../script/index.html ; then 
+                  if test -f script/index.html ; then 
                   echo " file exist "
                   else
                   echo "file not exist "
@@ -63,7 +63,7 @@ jobs:
                   fi
             - name: test style file
               run: |
-                  if test -f style.js ; then 
+                  if test -f script/style.js ; then 
                   echo " file exist "
                   else
                   echo "file not exist "
